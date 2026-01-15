@@ -1,11 +1,11 @@
-const model = require('../models/user.model');
+const userModel = require('../models/user.model');
 
 module.exports.registerUser = async ({ firstname, lastname, email, password}) => {
     if(!firstname || !email || !password) {
         throw new Error('Firstname, email and password are required');
     }
 
-    const user = model.create({
+    const user = userModel.create({
         firstname,
         lastname,
         email,

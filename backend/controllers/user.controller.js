@@ -5,11 +5,18 @@ const { validationResult } = require('express-validator');
 
 module.exports.registerUser = async (req, res, next) => {
     const errors = validationResult(req);
+
     if(!errors.isEmpty()) {
         return res.status(400).json({ errors: errors.array() });
     }
 
     const { firstname, lastname, email, password } = req.body;
+
+    const isUserExist = await userModel.findOne({ email });
+
+    if(isUserExist) {
+        return res.status(409).json({ message: 'User with this email already exists' });
+    }
 
     const hashedPassword = await userModel.hashedPassword(password);
 
